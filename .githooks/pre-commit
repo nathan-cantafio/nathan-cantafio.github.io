@@ -15,10 +15,10 @@
 # Git apps on macOS often run hooks without Homebrew on the PATH.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-if git diff --cached --name-only | grep -qE '^(blog/posts/|blog/filters\.lua$|build\.js$|([^/]+|blog/[^/]+|projects/[^/]+)\.html$)'; then
+if git diff --cached --name-only | grep -qE '^(blog/posts/|blog/filters\.lua$|build\.js$|([^/]+|blog/[^/]+)\.html$)'; then
   command -v node >/dev/null 2>&1 || { echo "pre-commit: node not found"; exit 1; }
   echo "pre-commit: rebuilding site..."
   node build.js || { echo "pre-commit: build failed, commit stopped."; exit 1; }
   git add -A -- feed.xml sitemap.xml ':(glob)blog/*.html'
-  git add -u -- ':(glob)*.html' ':(glob)projects/*.html'
+  git add -u -- ':(glob)*.html'
 fi
